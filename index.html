@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>HouseFlipMobile Calc Pro</title>
+  <meta name="theme-color" content="#1e3a8a" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="manifest" href="manifest.json" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-gradient"></div>
+      <div class="logo-wrap">
+        <img src="logo.png" alt="Anuks Home Solutions Logo" class="logo" />
+      </div>
+      <div class="title-wrap">
+        <h1>HouseFlipMobile Calc Pro</h1>
+        <p>Professional deal screening for flips and value-add acquisitions</p>
+      </div>
+    </header>
+
+    <section class="nav-card">
+      <label for="sectionJump">Go to Section</label>
+      <select id="sectionJump">
+        <option value="">Select a section...</option>
+        <option value="deal-info">Deal Info</option>
+        <option value="purchase-rehab">Purchase & Rehab</option>
+        <option value="financing">Financing</option>
+        <option value="holding-costs">Holding Costs</option>
+        <option value="sale-exit">Sale / Exit</option>
+        <option value="results">Results</option>
+        <option value="saved-deals">Saved Deals</option>
+        <option value="comparison">Deal Comparison</option>
+      </select>
+    </section>
+
+    <main>
+      <section id="deal-info" class="card section-deal">
+        <div class="section-head">
+          <h2>Deal Info</h2>
+          <span class="pill pill-blue">Start here</span>
+        </div>
+        <div class="grid two">
+          <div>
+            <label for="dealName">Deal Name</label>
+            <input id="dealName" type="text" placeholder="e.g. Oak Forest Flip" />
+          </div>
+          <div>
+            <label for="market">Market</label>
+            <input id="market" type="text" placeholder="e.g. Houston, TX" />
+          </div>
+        </div>
+        <div class="grid one">
+          <div>
+            <label for="notes">Quick Notes</label>
+            <textarea id="notes" rows="3" placeholder="Broker notes, condition, neighborhood, red flags..."></textarea>
+          </div>
+        </div>
+      </section>
+
+      <section id="purchase-rehab" class="card section-purchase">
+        <div class="section-head">
+          <h2>Purchase & Rehab</h2>
+          <span class="pill pill-indigo">Core numbers</span>
+        </div>
+        <div class="grid two">
+          <div>
+            <label for="purchasePrice">Purchase Price</label>
+            <input id="purchasePrice" type="number" inputmode="decimal" placeholder="0" />
+          </div>
+          <div>
+            <label for="arv">ARV</label>
+            <input id="arv" type="number" inputmode="decimal" placeholder="0" />
+          </div>
+          <div>
+            <label for="rehabCost">Rehab Budget</label>
+            <input id="rehabCost" type="number" inputmode="decimal" placeholder="0" />
+          </div>
+          <div>
+            <label for="contingencyPct">Contingency %</label>
+            <input id="contingencyPct" type="number" inputmode="decimal" placeholder="10" value="10" />
+          </div>
+          <div>
+            <label for="closingCostsBuy">Closing Costs (Buy Side)</label>
+            <input id="closingCostsBuy" type="number" inputmode="decimal" placeholder="0" />
+          </div>
+          <div>
+            <label for="initialUtilities">Utilities / Setup</label>
+            <input id="initialUtilities" type="number" inputmode="decimal" placeholder="0" />
+          </div>
+        </div>
+      </section>
+
+      <section id="financing" class="card section-finance">
+        <div class="section-head">
+          <h2>Financing</h2>
+          <span class="pill pill-cyan">Loan breakdown</span>
+        </div>
+        <div class="grid two">
+          <div>
+            <label for="ltvPct">Loan-to-Cost / Advance %</label>
+            <input id="ltvPct" type="number" inputmode="decimal" placeholder="70" value="70" />
+          </div>
+          <div>
+            <label for="interestRate">Interest Rate %</label>
+            <input id="interestRate" type="number" inputmode="decimal" placeholder="12" value="12" />
+          </div>
+          <div>
+            <label for="pointsPct">Points %</label>
+            <input id="pointsPct" type="number" inputmode="decimal" placeholder="2.5" value="2.5" />
+          </div>
+          <div>
+            <label for="loanTermMonths">Loan Term (months)</label>
+            <input id="loanTermMonths" type="number" inputmode="decimal" placeholder="12" value="12" />
+          </div>
+          <div>
+            <label for="holdMonths">Expected Hold (months)</label>
+            <input id="holdMonths" type="number" inputmode="decimal" placeholder="6" value="6" />
+          </div>
+          <div>
+            <label for="lenderFees">Other Lender Fees</label>
+            <input id="lenderFees" type="number" inputmode="decimal" placeholder="0" />
+          </div>
+        </div>
+      </section>
+
+      <section id="holding-costs" class="card section-holding">
+        <div class="section-head">
+          <h2>Holding Costs</h2>
+          <span class="pill pill-amber">Monthly carry</span>
+        </div>
+        <div class="grid two">
+          <div>
+            <label for="taxesMonthly">Property Taxes / Month</label>
+            <input id="taxesMonthly" type="number" inputmode="decimal" placeholder="0" />
+          </div>
+          <div>
+            <label for="insuranceMonthly">Insurance / Month</label>
+            <input id="insuranceMonthly" type="number" inputmode="decimal" placeholder="0" />
+          </div>
+          <div>
+            <label for="hoaMonthly">HOA / Month</label>
+            <input id="hoaMonthly" type="number" inputmode="decimal" placeholder="0" />
+          </div>
+          <div>
+            <label for="utilitiesMonthly">Utilities / Month</label>
+            <input id="utilitiesMonthly" type="number" inputmode="decimal" placeholder="0" />
+          </div>
+          <div>
+            <label for="miscMonthly">Misc / Month</label>
+            <input id="miscMonthly" type="number" inputmode="decimal" placeholder="0" />
+          </div>
+          <div>
+            <label for="stagingCleaning">Staging / Cleaning / Punch</label>
+            <input id="stagingCleaning" type="number" inputmode="decimal" placeholder="0" />
+          </div>
+        </div>
+      </section>
+
+      <section id="sale-exit" class="card section-exit">
+        <div class="section-head">
+          <h2>Sale / Exit</h2>
+          <span class="pill pill-rose">Disposition</span>
+        </div>
+        <div class="grid two">
+          <div>
+            <label for="salesCostsPct">Sales Costs %</label>
+            <input id="salesCostsPct" type="number" inputmode="decimal" placeholder="8" value="8" />
+          </div>
+          <div>
+            <label for="sellerCredits">Seller Credits / Repairs</label>
+            <input id="sellerCredits" type="number" inputmode="decimal" placeholder="0" />
+          </div>
+        </div>
+      </section>
+
+      <section class="actions card compact">
+        <button id="analyzeBtn" class="primary">Analyze Deal</button>
+        <button id="saveBtn" class="secondary">Save Deal</button>
+        <button id="clearBtn" class="secondary">Clear Form</button>
+        <button id="printBtn" class="secondary">Export / Print</button>
+      </section>
+
+      <section id="results" class="card section-results">
+        <div class="section-head">
+          <h2>Results</h2>
+          <span class="pill pill-green">Decision output</span>
+        </div>
+
+        <div class="verdict-box" id="verdictBox">
+          <div class="verdict-title">Deal Verdict</div>
+          <div id="verdictText" class="verdict-text">Run analysis to see verdict</div>
+          <div id="verdictSub" class="verdict-sub">This app grades the deal using ROI, cash required, and margin strength.</div>
+        </div>
+
+        <div class="metric-grid">
+          <div class="metric metric-blue"><span>Total Project Cost</span><strong id="outTotalProjectCost">$0</strong></div>
+          <div class="metric metric-cyan"><span>Estimated Loan Amount</span><strong id="outLoanAmount">$0</strong></div>
+          <div class="metric metric-indigo"><span>Estimated Cash Needed</span><strong id="outCashNeeded">$0</strong></div>
+          <div class="metric metric-amber"><span>Monthly Interest Payment</span><strong id="outMonthlyInterest">$0</strong></div>
+          <div class="metric metric-orange"><span>Total Holding Costs</span><strong id="outHoldingCosts">$0</strong></div>
+          <div class="metric metric-teal"><span>Net Sale Proceeds</span><strong id="outNetSaleProceeds">$0</strong></div>
+          <div class="metric metric-green"><span>Estimated Net Profit</span><strong id="outNetProfit">$0</strong></div>
+          <div class="metric metric-violet"><span>ROI on Cash</span><strong id="outROI">0%</strong></div>
+        </div>
+
+        <div class="summary-grid">
+          <div class="summary-card">
+            <h3>Quick Read</h3>
+            <ul id="quickRead"></ul>
+          </div>
+          <div class="summary-card">
+            <h3>Formula Notes</h3>
+            <ul>
+              <li>Loan amount = advance % × purchase + rehab + buy side costs.</li>
+              <li>Interest = simple monthly interest on estimated loan balance.</li>
+              <li>Cash needed includes uncovered project costs, points, lender fees, and carry.</li>
+              <li>ROI = estimated net profit ÷ estimated cash needed.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="comparison" class="card section-chart">
+        <div class="section-head">
+          <h2>Deal Comparison</h2>
+          <span class="pill pill-blue">Bar chart</span>
+        </div>
+        <canvas id="dealChart"></canvas>
+      </section>
+
+      <section id="saved-deals" class="card section-saved">
+        <div class="section-head">
+          <h2>Saved Deals</h2>
+          <span class="pill pill-indigo">Stored on this device</span>
+        </div>
+        <div id="savedDealsList" class="saved-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
